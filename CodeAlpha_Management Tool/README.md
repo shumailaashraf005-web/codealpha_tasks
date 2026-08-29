@@ -228,7 +228,34 @@ Result:
 
 ```text
 No changes detected
+
 ```
+## 🖥️ Screenshots
+
+### 📊 Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Login Page
+
+![Login Page](screenshots/login.png)
+
+
+### Project Detail
+
+![Project Detail](screenshots/project-detail.png)
+
+### Task Management
+
+![Create Task](screenshots/create-project.png)
+
+### My Tasks
+
+![My Tasks](screenshots/my-tasks.png)
+
+### Notifications
+
+![Notifications](screenshots/notifications.png)
 
 ---
 
