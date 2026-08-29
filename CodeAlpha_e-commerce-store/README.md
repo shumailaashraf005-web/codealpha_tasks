@@ -516,24 +516,27 @@ screenshots/
 
 Example:
 
-```markdown
 ## Screenshots
 
 ### Home Page
-![E-commerce Home Page](screenshots/ecommerce_homepage.png)
+
+![E-Commerce Home Page](screenshots/ecommerce_homepage.png)
 
 ### Login Page
+
 ![Login Page](screenshots/login_page.png)
 
 ### Product Details
+
 ![Product Details](screenshots/product_detail.png)
 
 ### Shopping Cart
+
 ![Shopping Cart](screenshots/shopping_cart.png)
 
 ### Checkout
-![Checkout Page](screenshots/checkout_page.png)
 
+![Checkout Page](screenshots/checkout_page.png)
 ## 🔒 Security Notes
 
 For production deployment, update the Django settings before publishing the application:
