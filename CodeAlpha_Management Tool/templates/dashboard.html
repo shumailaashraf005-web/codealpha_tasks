@@ -1,0 +1,547 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Management Tool</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <div class="logo-icon">
+                    M
+                </div>
+
+                <span>
+                    Management Tool
+                </span>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="{% url 'dashboard' %}" class="nav-item active">
+
+                    <span class="nav-icon">⌂</span>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <a href="{% url 'projects' %}" class="nav-item">
+
+                    <span class="nav-icon">▦</span>
+
+                    <span>Projects</span>
+
+                </a>
+
+                <a href="{% url 'my_tasks' %}" class="nav-item">
+
+                    <span class="nav-icon">✓</span>
+
+                    <span>My Tasks</span>
+
+                </a>
+
+
+                <a href="{% url 'notifications' %}" class="nav-item">
+
+                    <span class="nav-icon">●</span>
+
+                    <span>Notifications</span>
+
+                    {% if unread_notifications > 0 %}
+
+                    <span class="notification-badge">
+                        {{ unread_notifications }}
+                    </span>
+
+                    {% endif %}
+
+                </a>
+
+
+
+
+                <div class="nav-divider"></div>
+
+
+                <a href="{% url 'profile' %}" class="nav-item">
+
+                    <span class="nav-icon">◉</span>
+
+                    <span>Profile</span>
+
+                </a>
+
+
+
+                <a href="{% url 'settings' %}" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">
+
+                        {{ user.username|first|upper }}
+
+                    </div>
+
+                    <div class="sidebar-user-info">
+
+                        <strong>
+                            {{ user.username }}
+                        </strong>
+
+                        <span>
+                            Member
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <a href="{% url 'logout' %}" class="logout-link">
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    Management Tool
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button class="icon-button">
+                        🔔
+                    </button>
+
+
+                    <div class="topbar-user">
+
+                        <div class="user-avatar small">
+
+                            {{ user.username|first|upper }}
+
+                        </div>
+
+                        <span>
+                            {{ user.username }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+
+                    <div>
+
+                        <p class="welcome-label">
+                            WORKSPACE
+                        </p>
+
+                        <h1>
+                            Good morning, {{ user.username }} 👋
+                        </h1>
+
+                        <p>
+                            Here's what's happening with your projects today.
+                        </p>
+
+                    </div>
+
+
+                    <a href="{% url 'create_project' %}" class="primary-button">
+                        <span>+</span>
+                        New Project
+                    </a>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon projects-icon">
+                            📁
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Total Projects
+                            </span>
+
+                            <strong>
+                                {{ total_projects }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon tasks-icon">
+                            ✓
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Total Tasks
+                            </span>
+
+                            <strong>
+                                {{ total_tasks }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon completed-icon">
+                            ✓
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Completed
+                            </span>
+
+                            <strong>
+                                {{ completed_tasks }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon members-icon">
+                            👥
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Team Members
+                            </span>
+
+                            <strong>
+                                {{ total_members }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT SECTION -->
+
+                <section class="projects-section">
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h2>
+                                My Projects
+                            </h2>
+
+                            <p>
+                                Manage and track your active projects.
+                            </p>
+
+                        </div>
+
+
+                        <a href="{% url 'create_project' %}" class="text-button">
+                            View all →
+                        </a>
+
+                    </div>
+
+
+                    {% if messages %}
+
+                    {% for message in messages %}
+
+                    <div class="success-message">
+
+                        {{ message }}
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% endif %}
+
+
+                    {% if projects %}
+
+                    <div class="project-grid">
+
+                        {% for project in projects %}
+
+                        <div class="project-card">
+
+                            <div class="project-card-top">
+
+                                <div class="project-icon">
+                                    {{ project.name|first|upper }}
+                                </div>
+
+                                <button class="more-button">
+                                    ⋮
+                                </button>
+
+                            </div>
+
+
+                            <h3>
+                                <a href="{% url 'project_detail' project.id %}">
+                                    {{ project.name }}
+                                </a>
+                            </h3>
+
+
+                            {% if project.description %}
+
+                            <p class="project-description">
+                                {{ project.description|truncatewords:18 }}
+                            </p>
+
+                            {% else %}
+
+                            <p class="project-description muted">
+                                No project description available.
+                            </p>
+
+                            {% endif %}
+
+
+                            <div class="project-meta">
+
+                                <span>
+                                    📋
+                                    {{ project.tasks.count }}
+                                    Tasks
+                                </span>
+
+                                <span>
+                                    👥
+                                    {{ project.members.count }}
+                                    Members
+                                </span>
+
+                            </div>
+
+
+                            <div class="project-card-footer">
+
+                                <span class="project-date">
+                                    Updated
+                                    {{ project.updated_at|date:"M d, Y" }}
+                                </span>
+
+                                <a href="{% url 'project_detail' project.id %}" class="view-project">
+                                    Open →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="empty-projects">
+
+                        <div class="empty-icon">
+                            📁
+                        </div>
+
+                        <h3>
+                            No projects yet
+                        </h3>
+
+                        <p>
+                            Create your first project and start collaborating with your team.
+                        </p>
+
+                        <a href="{% url 'create_project' %}" class="primary-button">
+                            + Create Your First Project
+                        </a>
+
+                    </div>
+
+                    {% endif %}
+
+                </section>
+
+
+
+                <!-- QUICK ACTIONS -->
+
+                <section class="quick-section">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Quick Actions</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="quick-grid">
+
+                        <!-- CREATE PROJECT -->
+
+                        <a href="{% url 'create_project' %}" class="quick-card">
+
+                            <span class="quick-icon">
+                                +
+                            </span>
+
+                            <div class="quick-content">
+
+                                <strong>
+                                    Create Project
+                                </strong>
+
+                                <span>
+                                    Start a new workspace
+                                </span>
+
+                            </div>
+
+                        </a>
+
+
+                        <!-- VIEW TASKS -->
+
+                        <a href="{% url 'my_tasks' %}" class="quick-card">
+
+                            <span class="quick-icon">
+                                ✓
+                            </span>
+
+                            <div class="quick-content">
+
+                                <strong>
+                                    View Tasks
+                                </strong>
+
+                                <span>
+                                    Check your assigned tasks
+                                </span>
+
+                            </div>
+
+                        </a>
+
+
+                        <!-- MANAGE TEAM -->
+
+                        <a href="#" class="quick-card">
+
+                            <span class="quick-icon">
+                                👥
+                            </span>
+
+                            <div class="quick-content">
+
+                                <strong>
+                                    Manage Team
+                                </strong>
+
+                                <span>
+                                    View your team members
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

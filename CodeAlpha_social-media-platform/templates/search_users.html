@@ -1,0 +1,289 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Search Users | SocialHub</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <div class="nav-top">
+
+            <a href="{% url 'home' %}" class="brand">
+
+                <span class="brand-icon">
+                    S
+                </span>
+
+                <span>
+                    SocialHub
+                </span>
+
+            </a>
+
+
+            <div class="nav-user-actions">
+
+                <a href="{% url 'profile' user.username %}"
+                   class="user-info">
+
+                    <div class="user-avatar">
+
+                        {% if user.profile.profile_picture %}
+
+                            <img
+                                src="{{ user.profile.profile_picture.url }}"
+                                alt="{{ user.username }}"
+                                class="avatar-image"
+                            >
+
+                        {% else %}
+
+                            {{ user.username|first|upper }}
+
+                        {% endif %}
+
+                    </div>
+
+                    <span>
+                        {{ user.username }}
+                    </span>
+
+                </a>
+
+
+                <a href="{% url 'logout' %}"
+                   class="logout-btn">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="search-page-container">
+
+
+    <!-- HEADER -->
+
+    <div class="search-page-header">
+
+        <h1>
+            🔎 Search Users
+        </h1>
+
+        <p>
+            Find people and connect with them on SocialHub.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH FORM -->
+
+    <div class="user-search-card">
+
+        <form
+            method="GET"
+            action="{% url 'search_users' %}"
+            class="user-search-form"
+        >
+
+            <input
+                type="search"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search username..."
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                🔎 Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- RESULTS -->
+
+    {% if query %}
+
+        <div class="search-results-card">
+
+
+            <div class="search-results-header">
+
+                <h2>
+                    Search Results
+                </h2>
+
+                <p>
+                    Results for "{{ query }}"
+                </p>
+
+            </div>
+
+
+            {% for found_user in users %}
+
+                <div class="search-user-item">
+
+
+                    <!-- AVATAR -->
+
+                    <div class="search-user-avatar">
+
+                        {% if found_user.profile.profile_picture %}
+
+                            <img
+                                src="{{ found_user.profile.profile_picture.url }}"
+                                alt="{{ found_user.username }}"
+                            >
+
+                        {% else %}
+
+                            {{ found_user.username|first|upper }}
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- USER INFO -->
+
+                    <div class="search-user-info">
+
+                        <h3>
+
+                            <a href="{% url 'profile' found_user.username %}">
+
+                                {{ found_user.username }}
+
+                            </a>
+
+                        </h3>
+
+                        <p>
+                            SocialHub user
+                        </p>
+
+                    </div>
+
+
+                    <!-- PROFILE BUTTON -->
+
+                    <a
+                        href="{% url 'profile' found_user.username %}"
+                        class="search-view-profile"
+                    >
+
+                        View Profile
+
+                    </a>
+
+
+                </div>
+
+
+            {% empty %}
+
+                <div class="search-empty">
+
+                    <div class="search-empty-icon">
+                        👥
+                    </div>
+
+                    <h2>
+                        No users found
+                    </h2>
+
+                    <p>
+                        Try searching with a different username.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- DEFAULT STATE -->
+
+        <div class="search-results-card">
+
+            <div class="search-empty">
+
+                <div class="search-empty-icon">
+                    👥
+                </div>
+
+                <h2>
+                    Find People
+                </h2>
+
+                <p>
+                    Search for a username to find people on SocialHub.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    {% endif %}
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 SocialHub. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

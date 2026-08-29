@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Post | SocialHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .navbar {
+            background: white;
+
+            padding: 15px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            color: #1877f2;
+
+            font-size: 24px;
+
+            font-weight: bold;
+        }
+
+        .back-link {
+            text-decoration: none;
+
+            color: #1877f2;
+
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 700px;
+
+            margin: 50px auto;
+
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+
+            min-height: 180px;
+
+            resize: vertical;
+
+            padding: 15px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #1877f2;
+        }
+
+        .btn {
+            margin-top: 15px;
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #1877f2;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #166fe5;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        SocialHub
+    </div>
+
+    <a
+        href="{% url 'home' %}"
+        class="back-link"
+    >
+        ← Back to Home
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>
+            Create a Post
+        </h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <textarea
+                name="content"
+                placeholder="What's on your mind?"
+                required
+            ></textarea>
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Publish Post
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

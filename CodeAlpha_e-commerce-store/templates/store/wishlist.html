@@ -1,0 +1,173 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | E-Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container navbar-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🛍️</span>
+                E-Shop
+            </a>
+
+            <nav class="nav-menu">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="/#products" class="nav-link">
+                    Products
+                </a>
+
+                <a href="/#categories" class="nav-link">
+                    Categories
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="{% url 'cart' %}" class="cart-button">
+
+                    🛒
+
+                    <span>Cart</span>
+
+                    <span class="cart-count">
+                        {{ cart_count }}
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= WISHLIST ================= -->
+
+    <main class="wishlist-page">
+
+        <div class="container">
+
+            <h1>
+                ❤️ My Wishlist
+            </h1>
+
+            <p>
+                Products you have saved for later.
+            </p>
+
+
+            {% if wishlist_items %}
+
+                <div class="wishlist-grid">
+
+                    {% for item in wishlist_items %}
+
+                        <div class="wishlist-card">
+
+                            {% if item.product.image %}
+
+                                <img
+                                    src="{{ item.product.image.url }}"
+                                    alt="{{ item.product.name }}"
+                                >
+
+                            {% else %}
+
+                                <div class="no-product-image">
+                                    🛍️
+                                </div>
+
+                            {% endif %}
+
+
+                            <h2>
+                                {{ item.product.name }}
+                            </h2>
+
+                            <p>
+                                {{ item.product.description }}
+                            </p>
+
+                            <strong>
+                                Rs. {{ item.product.price|floatformat:2 }}
+                            </strong>
+
+
+                            <div class="wishlist-actions">
+
+                                <a
+                                    href="{% url 'add_to_cart' item.product.id %}"
+                                    class="add-cart-button"
+                                >
+                                    🛒 Add to Cart
+                                </a>
+
+                                <a
+                                    href="{% url 'toggle_wishlist' item.product.id %}"
+                                    class="remove-wishlist"
+                                >
+                                    ❌ Remove
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-wishlist">
+
+                    <h2>
+                        Your Wishlist is Empty
+                    </h2>
+
+                    <p>
+                        You haven't added any products to your wishlist yet.
+                    </p>
+
+                    <a
+                        href="{% url 'home' %}"
+                        class="add-cart-button"
+                    >
+                        🛍️ Browse Products
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

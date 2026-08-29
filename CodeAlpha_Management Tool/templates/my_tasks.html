@@ -1,0 +1,362 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks | Management Tool</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                M
+            </div>
+
+            <span>
+                Management Tool
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'dashboard' %}" class="nav-item">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{% url 'projects' %}" class="nav-item">
+
+                <span class="nav-icon">▦</span>
+
+                <span>Projects</span>
+
+            </a>
+
+
+            <a href="{% url 'my_tasks' %}" class="nav-item active">
+
+                <span class="nav-icon">✓</span>
+
+                <span>My Tasks</span>
+
+            </a>
+
+
+            <a href="{% url 'notifications' %}" class="nav-item">
+
+                <span class="nav-icon">●</span>
+
+                <span>Notifications</span>
+
+            </a>
+
+
+            <div class="nav-divider"></div>
+
+
+            <a href="#" class="nav-item">
+
+                <span class="nav-icon">◉</span>
+
+                <span>Profile</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <span class="nav-icon">⚙</span>
+
+                <span>Settings</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- USER -->
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar">
+
+                    {{ user.username|first|upper }}
+
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <strong>
+                        {{ user.username }}
+                    </strong>
+
+                    <span>
+                        Member
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <a href="{% url 'logout' %}" class="logout-link">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+
+                Management Tool
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-user">
+
+                    <div class="user-avatar small">
+
+                        {{ user.username|first|upper }}
+
+                    </div>
+
+                    <span>
+
+                        {{ user.username }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+
+                <div>
+
+                    <p class="welcome-label">
+                        TASK MANAGEMENT
+                    </p>
+
+                    <h1>
+                        My Tasks
+                    </h1>
+
+                    <p>
+                        View and manage the tasks assigned to you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TASKS -->
+
+            <section class="projects-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Assigned Tasks
+                        </h2>
+
+                        <p>
+                            Stay on top of your assigned work.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                {% if tasks %}
+
+                    <div class="my-tasks-grid">
+
+                        {% for task in tasks %}
+
+                            <div class="my-task-card">
+
+                                <div class="my-task-header">
+
+                                    <div class="my-task-icon">
+
+                                        {{ task.title|first|upper }}
+
+                                    </div>
+
+
+                                    <span class="task-status {{ task.status }}">
+
+                                        {{ task.get_status_display }}
+
+                                    </span>
+
+                                </div>
+
+
+                                <h3>
+                                    {{ task.title }}
+                                </h3>
+
+
+                                {% if task.description %}
+
+                                    <p class="my-task-description">
+
+                                        {{ task.description|truncatewords:20 }}
+
+                                    </p>
+
+                                {% else %}
+
+                                    <p class="my-task-description muted">
+
+                                        No description available.
+
+                                    </p>
+
+                                {% endif %}
+
+
+                                <div class="my-task-info">
+
+                                    <span>
+
+                                        📁
+
+                                        {{ task.project.name }}
+
+                                    </span>
+
+
+                                    <span>
+
+                                        Priority:
+
+                                        {{ task.get_priority_display }}
+
+                                    </span>
+
+                                </div>
+
+
+                                {% if task.due_date %}
+
+                                    <div class="task-due-date">
+
+                                        📅 Due:
+
+                                        {{ task.due_date|date:"M d, Y" }}
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                <div class="my-task-footer">
+
+                                    <a href="{% url 'project_detail' task.project.id %}"
+                                       class="view-project">
+
+                                        Open Project →
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-projects">
+
+                        <div class="empty-icon">
+                            ✓
+                        </div>
+
+                        <h3>
+                            No tasks assigned
+                        </h3>
+
+                        <p>
+                            You don't have any tasks assigned to you yet.
+                            Once a task is assigned, it will appear here.
+                        </p>
+
+                        <a href="{% url 'dashboard' %}"
+                           class="primary-button">
+
+                            ← Back to Dashboard
+
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

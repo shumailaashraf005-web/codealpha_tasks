@@ -1,0 +1,196 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Followers | SocialHub</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{% url 'home' %}" class="brand">
+
+                <span class="brand-icon">
+                    S
+                </span>
+
+                <span>
+                    SocialHub
+                </span>
+
+            </a>
+
+            <div class="nav-actions">
+
+                <a href="{% url 'profile' profile_user.username %}"
+                   class="back-home-btn">
+
+                    ← Back to Profile
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="profile-page-container">
+
+        <section class="followers-card">
+
+            <!-- PAGE HEADER -->
+
+            <div class="followers-header">
+
+                <div>
+
+                    <h1>
+                        {{ profile_user.username }}'s Followers
+                    </h1>
+
+                    <p>
+                        People following {{ profile_user.username }}
+                    </p>
+
+                </div>
+
+                <span class="followers-count-badge">
+
+                    {{ followers.count }} Followers
+
+                </span>
+
+            </div>
+
+
+            <!-- ================= FOLLOWERS LIST ================= -->
+
+            <div class="followers-list">
+
+                {% for follower in followers %}
+
+                    <div class="follower-item">
+
+
+                        <!-- AVATAR -->
+
+                        <a href="{% url 'profile' follower.username %}"
+                           class="profile-avatar-link">
+
+                            <div class="user-avatar">
+
+                                {% if follower.profile.profile_picture %}
+
+                                    <img
+                                        src="{{ follower.profile.profile_picture.url }}"
+                                        alt="{{ follower.username }}"
+                                        class="avatar-image"
+                                    >
+
+                                {% else %}
+
+                                    {{ follower.username|first|upper }}
+
+                                {% endif %}
+
+                            </div>
+
+                        </a>
+
+
+                        <!-- USER INFO -->
+
+                        <div class="follower-info">
+
+                            <a href="{% url 'profile' follower.username %}"
+                               class="follower-name">
+
+                                {{ follower.username }}
+
+                            </a>
+
+                            <span class="follower-label">
+
+                                SocialHub Member
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- VIEW PROFILE -->
+
+                        <a href="{% url 'profile' follower.username %}"
+                           class="profile-view-btn">
+
+                            View Profile
+
+                        </a>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-followers">
+
+                        <div class="empty-followers-icon">
+                            👥
+                        </div>
+
+                        <h2>
+                            No Followers Yet
+                        </h2>
+
+                        <p>
+                            {{ profile_user.username }} doesn't have
+                            any followers yet.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 SocialHub. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Edit Profile | Management Tool</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Profile</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div>
+            <label for="bio">Bio</label>
+
+            <textarea
+                name="bio"
+                id="bio"
+                rows="5"
+                placeholder="Write something about yourself..."
+            >{{ profile.bio }}</textarea>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="profile_picture">
+                Profile Picture
+            </label>
+
+            <br><br>
+
+            <input
+                type="file"
+                name="profile_picture"
+                id="profile_picture"
+                accept="image/*"
+            >
+        </div>
+
+        {% if profile.profile_picture %}
+            <br>
+
+            <div>
+                <p>Current Profile Picture:</p>
+
+                <img
+                    src="{{ profile.profile_picture.url }}"
+                    alt="Profile Picture"
+                    width="120"
+                    height="120"
+                    style="object-fit: cover; border-radius: 50%;"
+                >
+            </div>
+        {% endif %}
+
+        <br><br>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'user_profile' username=request.user.username %}">
+        ← Back to Profile
+    </a>
+
+</div>
+
+</body>
+
+</html>

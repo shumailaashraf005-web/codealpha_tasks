@@ -1,0 +1,271 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | E-Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="container navbar-container">
+
+            <a href="/" class="logo">
+                🛍️ E-Shop
+            </a>
+
+            <nav class="nav-menu">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="{% url 'cart' %}" class="nav-link">
+                    Cart
+                </a>
+
+            </nav>
+
+            <a href="{% url 'cart' %}" class="cart-button">
+                🛒
+                <span>Cart</span>
+
+                <span class="cart-count">
+                    {{ cart_count }}
+                </span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- CHECKOUT -->
+
+    <main>
+
+        <section class="products-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        Checkout
+                    </span>
+
+                    <h1>
+                        Complete Your Order
+                    </h1>
+
+                    <p>
+                        Enter your information to place your order.
+                    </p>
+
+                </div>
+
+
+                <div class="checkout-layout">
+
+
+                    <!-- CUSTOMER INFORMATION -->
+
+                    <div class="checkout-form">
+
+                        <h2>
+                            Customer Information
+                        </h2>
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+
+                            <div class="form-group">
+
+                                <label for="customer_name">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="customer_name"
+                                    name="customer_name"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter your email"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="03XX-XXXXXXX"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="address">
+                                    Delivery Address
+                                </label>
+
+                                <textarea
+                                    id="address"
+                                    name="address"
+                                    rows="4"
+                                    placeholder="Enter your complete address"
+                                    required
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="city">
+                                    City
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    placeholder="Enter your city"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="add-cart-button"
+                            >
+                                📦 Place Order
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- ORDER SUMMARY -->
+
+                    <div class="cart-summary">
+
+                        <h2>
+                            Order Summary
+                        </h2>
+
+
+                        {% for item in cart_items %}
+
+                            <div class="checkout-item">
+
+                                <div>
+
+                                    <strong>
+                                        {{ item.product.name }}
+                                    </strong>
+
+                                    <p>
+                                        Qty: {{ item.quantity }}
+                                    </p>
+
+                                </div>
+
+                                <strong>
+                                    Rs. {{ item.subtotal }}
+                                </strong>
+
+                            </div>
+
+                        {% endfor %}
+
+
+                        <div class="cart-total">
+
+                            <span>
+                                Total
+                            </span>
+
+                            <strong>
+                                Rs. {{ total }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © 2026 E-Shop. All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

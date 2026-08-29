@@ -1,0 +1,221 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | E-Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container navbar-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🛍️</span>
+                E-Shop
+            </a>
+
+            <nav class="nav-menu">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="/#products" class="nav-link">
+                    Products
+                </a>
+
+                <a href="/#categories" class="nav-link">
+                    Categories
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="{% url 'cart' %}" class="cart-button">
+
+                    🛒
+
+                    <span>Cart</span>
+
+                    <span class="cart-count">
+                        {{ cart_count }}
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= PRODUCT DETAIL ================= -->
+
+    <main class="product-detail-page">
+
+        <div class="container">
+
+            <div class="product-detail-card">
+
+                <!-- Product Image -->
+
+                <div class="product-detail-image">
+
+                    {% if product.image %}
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                    >
+
+                    {% else %}
+
+                    <div class="no-product-image">
+                        🛍️
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Product Information -->
+
+                <div class="product-detail-info">
+
+                    <span class="product-category">
+                        {{ product.category }}
+                    </span>
+
+                    <h1>
+                        {{ product.name }}
+                    </h1>
+
+                    <div class="product-detail-price">
+                        Rs. {{ product.price|floatformat:2 }}
+                    </div>
+
+                    <p class="product-description">
+                        {{ product.description }}
+                    </p>
+
+
+                    <!-- ================= STOCK ================= -->
+
+                    {% if product.stock > 0 %}
+
+                    <p class="stock-available">
+                        ✓ In Stock: {{ product.stock }} available
+                    </p>
+
+
+                    <!-- ================= ADD TO CART ================= -->
+
+                    <a
+                        href="{% url 'add_to_cart' product.id %}"
+                        class="add-cart-button"
+                    >
+                        🛒 Add to Cart
+                    </a>
+
+
+                    <!-- ================= WISHLIST ================= -->
+
+                    <div style="margin-top: 15px;">
+
+                        {% if user.is_authenticated %}
+
+                        <a
+                            href="{% url 'toggle_wishlist' product.id %}"
+                            style="
+                                display: inline-block;
+                                padding: 12px 20px;
+                                background: white;
+                                color: #e63946;
+                                border: 1px solid #e63946;
+                                border-radius: 8px;
+                                text-decoration: none;
+                                font-weight: 700;
+                            "
+                        >
+                            ❤️ Add to Wishlist
+                        </a>
+
+                        {% else %}
+
+                        <a
+                            href="{% url 'login' %}"
+                            style="
+                                display: inline-block;
+                                padding: 12px 20px;
+                                background: white;
+                                color: #e63946;
+                                border: 1px solid #e63946;
+                                border-radius: 8px;
+                                text-decoration: none;
+                                font-weight: 700;
+                            "
+                        >
+                            ❤️ Login to Wishlist
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    {% else %}
+
+                    <!-- ================= OUT OF STOCK ================= -->
+
+                    <p class="stock-out">
+                        ✕ Out of Stock
+                    </p>
+
+                    <button
+                        type="button"
+                        class="add-cart-button disabled"
+                        disabled
+                    >
+                        Out of Stock
+                    </button>
+
+                    {% endif %}
+
+
+                    <!-- ================= BACK ================= -->
+
+                    <a
+                        href="{% url 'home' %}"
+                        class="back-products"
+                    >
+                        ← Back to Products
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

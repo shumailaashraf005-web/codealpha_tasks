@@ -1,0 +1,138 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Management Tool</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="profile-page">
+
+        <header class="navbar">
+
+            <a href="{% url 'dashboard' %}" class="navbar-brand">
+                Management Tool
+            </a>
+
+            <div class="navbar-user">
+                {{ user.username }}
+            </div>
+
+        </header>
+
+
+        <main class="profile-container">
+
+            <div class="settings-card">
+
+                <div class="settings-header">
+
+                    <p class="welcome-label">
+                        ACCOUNT
+                    </p>
+
+                    <h1>
+                        Settings
+                    </h1>
+
+                    <p>
+                        Manage your account information and security.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-section">
+
+                    <h2>
+                        Account Information
+                    </h2>
+
+                    <div class="settings-row">
+
+                        <div>
+                            <strong>Username</strong>
+                            <span>Your account username</span>
+                        </div>
+
+                        <div class="settings-value">
+                            {{ user.username }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-row">
+
+                        <div>
+                            <strong>Email Address</strong>
+                            <span>Your registered email address</span>
+                        </div>
+
+                        <div class="settings-value">
+                            {% if user.email %}
+                            {{ user.email }}
+                            {% else %}
+                            Not provided
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-section">
+
+                    <h2>
+                        Security
+                    </h2>
+
+                    <div class="settings-row">
+
+                        <div>
+                            <strong>Password</strong>
+                            <span>Keep your account secure</span>
+                        </div>
+
+                        <a href="{% url 'change_password' %}" class="settings-button">
+                            Change Password
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-actions">
+
+                    <a href="{% url 'profile' %}" class="profile-button">
+                        View Profile
+                    </a>
+
+                    <a href="{% url 'dashboard' %}" class="profile-button">
+                        ← Back to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

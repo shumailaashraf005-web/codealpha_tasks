@@ -1,0 +1,170 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | SocialHub</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="{% url 'home' %}" class="brand">
+
+            <span class="brand-icon">
+                S
+            </span>
+
+            <span>
+                SocialHub
+            </span>
+
+        </a>
+
+        <a href="{% url 'profile' user.username %}"
+           class="logout-btn">
+
+            ← Back to Profile
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="main-container">
+
+    <section class="feed">
+
+        <div class="create-post-card">
+
+            <h2 style="margin-bottom: 20px;">
+                Edit Profile
+            </h2>
+
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+
+                <div style="margin-bottom: 20px;">
+
+                    <label>
+                        Profile Picture
+                    </label>
+
+                    <br><br>
+
+                    {% if profile.profile_picture %}
+
+                        <img
+                            src="{{ profile.profile_picture.url }}"
+                            alt="Profile Picture"
+                            style="
+                                width:100px;
+                                height:100px;
+                                object-fit:cover;
+                                border-radius:50%;
+                                margin-bottom:10px;
+                            "
+                        >
+
+                    {% endif %}
+
+                    <br>
+
+                    <input
+                        type="file"
+                        name="profile_picture"
+                        accept="image/*"
+                    >
+
+                </div>
+
+
+                <div style="margin-bottom: 20px;">
+
+                    <label>
+                        Bio
+                    </label>
+
+                    <br><br>
+
+                    <textarea
+                        name="bio"
+                        rows="5"
+                        placeholder="Tell people something about yourself..."
+                        style="
+                            width:100%;
+                            padding:12px;
+                            border:1px solid #e5e7eb;
+                            border-radius:10px;
+                            resize:vertical;
+                            font-family:inherit;
+                            font-size:14px;
+                            outline:none;
+                        "
+                    >{{ profile.bio }}</textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    style="border:none; cursor:pointer;"
+                >
+
+                    Save Changes
+
+                </button>
+
+
+                <a
+                    href="{% url 'profile' user.username %}"
+                    class="logout-btn"
+                    style="
+                        display:inline-block;
+                        margin-left:8px;
+                    "
+                >
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    © 2026 SocialHub. All rights reserved.
+
+</footer>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed | E-Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="container navbar-container">
+
+            <a href="/" class="logo">
+                🛍️ E-Shop
+            </a>
+
+            <nav class="nav-menu">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="/" class="nav-link">
+                    Products
+                </a>
+
+            </nav>
+
+            <a href="{% url 'cart' %}" class="cart-button">
+                🛒 Cart
+                <span class="cart-count">
+                    {{ cart_count }}
+                </span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- SUCCESS -->
+
+    <main>
+
+        <section class="products-section">
+
+            <div class="container">
+
+                <div class="empty-products">
+
+                    <div class="empty-icon">
+                        ✅
+                    </div>
+
+                    <span class="section-label">
+                        Order Confirmed
+                    </span>
+
+                    <h1>
+                        Thank You, {{ order.customer_name }}!
+                    </h1>
+
+                    <p>
+                        Your order has been successfully placed.
+                    </p>
+
+                    <p>
+                        <strong>
+                            Order #{{ order.id }}
+                        </strong>
+                    </p>
+
+                    <p>
+                        Total Amount:
+                        <strong>
+                            Rs. {{ order.total_amount }}
+                        </strong>
+                    </p>
+
+                    <a
+                        href="/"
+                        class="btn btn-primary"
+                    >
+                        Continue Shopping →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © 2026 E-Shop. All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

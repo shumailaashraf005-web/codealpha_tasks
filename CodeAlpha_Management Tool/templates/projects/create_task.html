@@ -1,0 +1,231 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Task | Management Tool</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+</head>
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="navbar-brand">
+        Management Tool
+    </div>
+
+    <div class="navbar-user">
+        Welcome, {{ request.user.username }}
+    </div>
+
+</header>
+
+
+<main class="dashboard-container">
+
+    <div class="form-card">
+
+        <div class="form-header">
+
+            <h1>Create New Task</h1>
+
+            <p>
+                Add a task to
+                <strong>{{ project.name }}</strong>
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- Task Title -->
+
+            <div class="form-group">
+
+                <label for="title">
+                    Task Title
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter task title"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Describe the task"
+                ></textarea>
+
+            </div>
+
+
+            <!-- Assign Member -->
+
+            <div class="form-group">
+
+                <label for="assigned_to">
+                    Assign To
+                </label>
+
+                <select
+                    id="assigned_to"
+                    name="assigned_to"
+                >
+
+                    <option value="">
+                        Unassigned
+                    </option>
+
+                    {% for member in members %}
+
+                    <option value="{{ member.id }}">
+                        {{ member.username }}
+                    </option>
+
+                    {% empty %}
+
+                    <option value="">
+                        No project members available
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Status -->
+
+            <div class="form-group">
+
+                <label for="status">
+                    Status
+                </label>
+
+                <select
+                    id="status"
+                    name="status"
+                >
+
+                    <option value="todo" selected>
+                        To Do
+                    </option>
+
+                    <option value="in_progress">
+                        In Progress
+                    </option>
+
+                    <option value="done">
+                        Done
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Priority -->
+
+            <div class="form-group">
+
+                <label for="priority">
+                    Priority
+                </label>
+
+                <select
+                    id="priority"
+                    name="priority"
+                >
+
+                    <option value="low">
+                        Low
+                    </option>
+
+                    <option value="medium" selected>
+                        Medium
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Due Date -->
+
+            <div class="form-group">
+
+                <label for="due_date">
+                    Due Date
+                </label>
+
+                <input
+                    type="date"
+                    id="due_date"
+                    name="due_date"
+                >
+
+            </div>
+
+
+            <!-- Actions -->
+
+            <div class="form-actions">
+
+                <a href="{% url 'project_detail' project.id %}">
+                    Cancel
+                </a>
+
+                <button type="submit">
+                    Create Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | E-Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container navbar-container">
+
+            <a href="/" class="logo">
+                🛍️ E-Shop
+            </a>
+
+            <nav class="nav-menu">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="/#products" class="nav-link">
+                    Products
+                </a>
+
+                <a href="/#categories" class="nav-link">
+                    Categories
+                </a>
+
+                <a href="/#about" class="nav-link">
+                    About
+                </a>
+
+            </nav>
+
+            <a href="{% url 'cart' %}" class="cart-button">
+                🛒
+                <span>Cart</span>
+                <span class="cart-count">
+                    {{ cart_count }}
+                </span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CART SECTION ================= -->
+
+    <main>
+
+        <section class="products-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        Shopping
+                    </span>
+
+                    <h1>
+                        Your Shopping Cart
+                    </h1>
+
+                    <p>
+                        Review your selected products.
+                    </p>
+
+                </div>
+
+
+                <!-- ================= CART HAS PRODUCTS ================= -->
+
+                {% if cart_items %}
+
+                <div class="cart-list">
+
+                    {% for item in cart_items %}
+
+                    <div class="cart-item">
+
+                        <!-- Product Image -->
+
+                        <div class="cart-item-image">
+
+                            {% if item.product.image %}
+
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+
+                            {% else %}
+
+                            <div class="product-placeholder">
+                                🛍️
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Product Information -->
+
+                        <div class="cart-item-info">
+
+                            <h2>
+                                {{ item.product.name }}
+                            </h2>
+
+                            <p>
+                                {{ item.product.description }}
+                            </p>
+
+
+                            <!-- Quantity -->
+
+                            <div class="quantity-control">
+
+                                <a href="{% url 'decrease_cart' item.product.id %}" class="quantity-btn">
+                                    −
+                                </a>
+
+
+                                <span class="quantity-number">
+                                    {{ item.quantity }}
+                                </span>
+
+
+                                <a href="{% url 'increase_cart' item.product.id %}" class="quantity-btn">
+                                    +
+                                </a>
+
+                            </div>
+
+
+                            <!-- Subtotal -->
+
+                            <strong class="cart-item-price">
+                                Rs. {{ item.subtotal }}
+                            </strong>
+
+
+                            <!-- Remove -->
+
+                            <a href="{% url 'remove_from_cart' item.product.id %}" class="remove-cart">
+                                🗑️ Remove
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- ================= ORDER SUMMARY ================= -->
+
+                <div class="cart-summary">
+
+                    <h2>
+                        Order Summary
+                    </h2>
+
+
+                    <div class="cart-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+                            Rs. {{ total }}
+                        </strong>
+
+                    </div>
+
+
+                    <a href="{% url 'checkout' %}" class="add-cart-button">
+                        Proceed to Checkout →
+                    </a>
+
+                </div>
+
+
+                <!-- ================= EMPTY CART ================= -->
+
+                {% else %}
+
+                <div class="empty-products">
+
+                    <div class="empty-icon">
+                        🛒
+                    </div>
+
+                    <h3>
+                        Your Cart is Empty
+                    </h3>
+
+                    <p>
+                        You haven't added any products yet.
+                    </p>
+
+                    <a href="/" class="btn btn-primary">
+                        Continue Shopping →
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © 2026 E-Shop. All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

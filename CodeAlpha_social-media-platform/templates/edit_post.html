@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Post | SocialHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f8;
+        }
+
+        .navbar {
+            background: white;
+
+            padding: 15px 30px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            color: #1877f2;
+
+            font-size: 24px;
+
+            font-weight: bold;
+        }
+
+        .back {
+            color: #1877f2;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 700px;
+
+            margin: 50px auto;
+
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+
+            min-height: 180px;
+
+            padding: 15px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            resize: vertical;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+
+            margin-top: 15px;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #1877f2;
+
+            color: white;
+
+            font-weight: bold;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        SocialHub
+    </div>
+
+    <a
+        href="{% url 'home' %}"
+        class="back"
+    >
+        ← Back
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>
+            Edit Post
+        </h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <textarea
+                name="content"
+                required
+            >{{ post.content }}</textarea>
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Update Post
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

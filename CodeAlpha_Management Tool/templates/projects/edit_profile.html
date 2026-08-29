@@ -1,0 +1,140 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | Management Tool</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <header class="navbar">
+
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            Management Tool
+        </a>
+
+        <div class="navbar-user">
+            {{ user.username }}
+        </div>
+
+    </header>
+
+
+    <main class="profile-container">
+
+        <div class="profile-card edit-profile-card">
+
+            <div class="profile-heading">
+
+                <h1>Edit Profile</h1>
+
+                <p>
+                    Update your account information and profile details.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                class="profile-form"
+            >
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ user.email }}"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="bio">
+                        Bio
+                    </label>
+
+                    <textarea
+                        id="bio"
+                        name="bio"
+                        rows="5"
+                        placeholder="Tell something about yourself..."
+                    >{{ profile.bio }}</textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="profile_picture">
+                        Profile Picture
+                    </label>
+
+                    <input
+                        type="file"
+                        id="profile_picture"
+                        name="profile_picture"
+                        accept="image/*"
+                    >
+
+                    <small>
+                        Upload a JPG, PNG or other image.
+                    </small>
+
+                </div>
+
+
+                <div class="profile-form-actions">
+
+                    <a
+                        href="{% url 'profile' %}"
+                        class="profile-cancel-button"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="profile-save-button"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

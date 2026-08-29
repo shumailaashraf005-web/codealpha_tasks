@@ -1,0 +1,266 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | E-Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container navbar-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🛍️</span>
+                E-Shop
+            </a>
+
+            <nav class="nav-menu">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="/#products" class="nav-link">
+                    Products
+                </a>
+
+                <a href="/#categories" class="nav-link">
+                    Categories
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="{% url 'cart' %}" class="cart-button">
+                    🛒
+                    <span>Cart</span>
+                </a>
+
+                <a href="{% url 'logout' %}" class="auth-button">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= ACCOUNT ================= -->
+
+    <main class="account-page">
+
+        <div class="container">
+
+            <div class="account-header">
+
+                <h1>
+                    My Account
+                </h1>
+
+                <p>
+                    Manage your account and view your orders.
+                </p>
+
+            </div>
+
+
+            <!-- ================= USER INFO ================= -->
+
+            <section class="account-card">
+
+                <h2>
+                    👤 Account Information
+                </h2>
+
+                <div class="account-info">
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Username
+                        </span>
+
+                        <strong>
+                            {{ user.username }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Email
+                        </span>
+
+                        <strong>
+                            {{ user.email }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ORDERS ================= -->
+
+            <section class="account-card">
+                <!-- ================= MY WISHLIST ================= -->
+
+                <div class="account-section wishlist-account-section">
+
+                    <div class="account-section-header">
+
+                        <div>
+                            <h2>❤️ My Wishlist</h2>
+
+                            <p>
+                                View and manage your saved products.
+                            </p>
+                        </div>
+
+                        <a href="{% url 'wishlist' %}" class="wishlist-view-button">
+                            View Wishlist →
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <h2>
+                    📦 My Orders
+                </h2>
+
+                {% if orders %}
+
+                <div class="orders-list">
+
+                    {% for order in orders %}
+
+                    <div class="order-card">
+
+                        <div class="order-header">
+
+                            <div>
+
+                                <span class="order-label">
+                                    Order
+                                </span>
+
+                                <a href="{% url 'order_detail' order.id %}">
+                                    <strong>
+                                        #{{ order.id }}
+                                    </strong>
+                                </a>
+
+                            </div>
+
+                            <span class="order-date">
+                                {{ order.created_at|date:"d M Y" }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="order-details">
+
+                            <div>
+                                <span>
+                                    Total Amount
+                                </span>
+
+                                <strong>
+                                    Rs. {{ order.total_amount }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>
+                                    City
+                                </span>
+
+                                <strong>
+                                    {{ order.city }}
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Status
+                                </span>
+
+                                <strong class="order-status status-{{ order.status|lower }}">
+                                    {% if order.status == "Pending" %}
+                                    🟡 Pending
+                                    {% elif order.status == "Processing" %}
+                                    🔵 Processing
+                                    {% elif order.status == "Shipped" %}
+                                    🚚 Shipped
+                                    {% elif order.status == "Delivered" %}
+                                    🟢 Delivered
+                                    {% elif order.status == "Cancelled" %}
+                                    🔴 Cancelled
+                                    {% endif %}
+                                </strong>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <div class="no-orders">
+
+                    <div class="empty-icon">
+                        📦
+                    </div>
+
+                    <h3>
+                        No Orders Yet
+                    </h3>
+
+                    <p>
+                        You haven't placed any orders yet.
+                    </p>
+
+                    <a href="/#products" class="auth-button">
+                        Start Shopping
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
